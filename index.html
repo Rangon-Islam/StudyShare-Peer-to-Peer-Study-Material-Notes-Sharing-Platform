@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyShare: Peer-to-Peer Study Material & Notes Sharing Platform</title>
+<style>
+:root{--bg:#f6f7fb;--surface:#fff;--text:#1d2433;--muted:#5d6678;--primary:#4f46e5;--primary-t:#fff;--soft:#eceafd;--border:#e3e6ef;--ok:#0f9d6b;--shadow:0 4px 18px rgba(30,40,90,.08);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--surface:#181c30;--text:#e9ecf8;--muted:#a3abc4;--primary:#8b85ff;--primary-t:#12142a;--soft:#262b4d;--border:#2a2f4d;--shadow:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1220;--surface:#181c30;--text:#e9ecf8;--muted:#a3abc4;--primary:#8b85ff;--primary-t:#12142a;--soft:#262b4d;--border:#2a2f4d;--shadow:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:14px;height:58px}.logo{font-weight:800;font-size:.95rem;line-height:1.2;color:var(--primary);min-width:0}
+.nav nav{margin-left:auto;display:flex;gap:18px;font-size:.92rem;color:var(--muted)}.nav nav a:hover{color:var(--primary)}
+button{font:inherit;cursor:pointer}.btn{background:var(--primary);color:var(--primary-t);border:0;border-radius:10px;padding:9px 16px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}.icon{background:var(--soft);border:0;border-radius:10px;padding:8px 10px;color:var(--text)}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.hero{padding:54px 0 34px;text-align:center}.hero h1{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.15;margin:0 0 12px}
+.hero h1 span{color:var(--primary)}.hero p{color:var(--muted);max-width:600px;margin:0 auto 22px}
+.search{display:flex;gap:8px;max-width:560px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:6px;box-shadow:var(--shadow)}
+.search input{flex:1;border:0;background:transparent;color:var(--text);font:inherit;padding:8px 10px;min-width:0}.search input:focus{outline:none}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:22px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}.stats b{display:block;font-size:1.3rem;color:var(--text)}
+h2{font-size:1.45rem;margin:0 0 14px}section{padding:26px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.chip{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:99px;padding:6px 14px;font-size:.88rem}
+.chip.on{background:var(--primary);color:var(--primary-t);border-color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.tag{align-self:flex-start;background:var(--soft);color:var(--primary);font-size:.75rem;font-weight:700;border-radius:6px;padding:2px 8px}
+.card h3{margin:0;font-size:1.02rem}.meta{color:var(--muted);font-size:.84rem}.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.like{background:none;border:0;color:var(--muted);font-size:.88rem}.like.on{color:#e0457b}.dl{padding:6px 12px;font-size:.85rem}
+.stars{color:#e8a317;font-size:.85rem}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.step{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--primary);color:var(--primary-t);display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+.step p,.dn p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.people{display:flex;gap:14px;flex-wrap:wrap}.person{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center}
+.av{width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-weight:800}
+.dn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.dn div{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
+.sw{display:flex;gap:6px;margin-top:8px}.sw i{width:26px;height:26px;border-radius:50%;border:1px solid var(--border)}
+footer{border-top:1px solid var(--border);margin-top:20px;padding:22px 0;color:var(--muted);font-size:.88rem;text-align:center}
+dialog{border:0;border-radius:18px;padding:0;background:var(--surface);color:var(--text);width:min(440px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,12,30,.55)}.mod{padding:22px}.mod label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+.mod input,.mod select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit}
+.drop{border:2px dashed var(--border);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:.9rem}.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:620px){.nav nav{display:none}.nav .btn{margin-left:auto}.logo{font-size:.76rem}.nav{gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:6px"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>StudyShare: Peer-to-Peer Study Material & Notes Sharing Platform</a>
+<nav><a href="#browse">Browse</a><a href="#how">How it works</a><a href="#community">Community</a><a href="#about">About</a></nav>
+<button class="icon" id="theme" aria-label="Toggle dark mode">◐</button>
+<button class="btn" id="openUp">Upload notes</button>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<h1>Class notes and study material, <span>shared by students like you.</span></h1>
+<p>Find lecture notes, lab manuals and previous exam questions for your courses, or upload your own to help your juniors and batchmates.</p>
+<div class="search" role="search"><input id="q" type="search" placeholder="Search by course, topic or code (e.g. CSE 221)" aria-label="Search materials"><button class="btn" id="go">Search</button></div>
+<div class="stats"><div><b>1,248</b>Notes shared</div><div><b>926</b>Students</div><div><b>34</b>Courses</div></div>
+</div>
+
+<section id="browse"><div class="wrap">
+<h2>Browse study materials</h2>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>Sign up with your university email</h3><p>Verified students only, so the community stays trusted.</p></div>
+<div class="step"><div class="num">2</div><h3>Upload or find notes</h3><p>Share PDFs, slides and past questions, or search by course and semester.</p></div>
+<div class="step"><div class="num">3</div><h3>Rate, comment and earn points</h3><p>Helpful uploads earn badges and rise to the top of results.</p></div>
+</div></div></section>
+
+<section id="community"><div class="wrap">
+<h2>Top contributors</h2>
+<div class="people">
+<div class="person"><div class="av">NR</div><div><b>Nusrat Jahan</b><div class="meta">38 uploads · 4.8 avg rating</div></div></div>
+<div class="person"><div class="av">TH</div><div><b>Tanvir Hasan</b><div class="meta">29 uploads · 4.5 avg rating</div></div></div>
+<div class="person"><div class="av">SA</div><div><b>Sadia Akter</b><div class="meta">24 uploads · 4.6 avg rating</div></div></div>
+</div></div></section>
+
+<section id="about"><div class="wrap">
+<h2>About this project</h2>
+<div class="dn">
+<div><b>Developer</b><p><span style="color:var(--text);font-weight:600">Jannatul Fardous Ranggon</span><br>Dept. of Computer Science and Engineering<br>Daffodil International University</p></div><div><b>User research</b><p>Target users: university students who need quick, trusted notes before exams. Pain points: scattered files, no quality signal.</p></div>
+<div><b>Information architecture</b><p>Search first, then category filters, then cards. Upload is one click away from every screen.</p></div>
+<div><b>Visual system</b><p>Indigo primary for focus and trust, soft neutrals for reading comfort. Light and dark themes supported.<span class="sw"><i style="background:#4f46e5"></i><i style="background:#eceafd"></i><i style="background:#0f9d6b"></i><i style="background:#e8a317"></i></span></p></div>
+<div><b>Usability</b><p>Large tap targets, visible focus rings, readable contrast, responsive grid for mobile and desktop, instant feedback via toasts.</p></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">© 2026 StudyShare: Peer-to-Peer Study Material & Notes Sharing Platform · Designed and developed by Jannatul Fardous Ranggon, Dept. of CSE, Daffodil International University</div></footer>
+
+<dialog id="dlg"><form method="dialog" class="mod" id="upForm">
+<h2>Upload study material</h2>
+<label for="t">Title</label><input id="t" required placeholder="e.g. Data Structures Final Notes">
+<label for="c">Course category</label><select id="c"></select>
+<label for="f">File</label><div class="drop">Drag a PDF here or choose a file<br><input id="f" type="file" style="margin-top:8px"></div>
+<div class="acts"><button type="button" class="btn ghost" id="cancel">Cancel</button><button class="btn" value="ok">Publish</button></div>
+</form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var cats=["All","Programming","Mathematics","Databases","Networking","AI & ML","Software Engg."];
+var notes=[
+{t:"Data Structures: Final Exam Notes",c:"Programming",by:"Nusrat Jahan",r:4.8,l:142,d:"PDF · 42 pages · Spring 2026"},
+{t:"Calculus II: Formula Sheet",c:"Mathematics",by:"Tanvir Hasan",r:4.6,l:96,d:"PDF · 6 pages · Fall 2025"},
+{t:"Database Management: SQL & Normalization",c:"Databases",by:"Sadia Akter",r:4.7,l:118,d:"Slides · 30 slides · Summer 2026"},
+{t:"Computer Networks: Mid-term Questions",c:"Networking",by:"Rafiul Islam",r:4.3,l:64,d:"PDF · 12 pages · Spring 2026"},
+{t:"Machine Learning: Chapter-wise Summary",c:"AI & ML",by:"Nusrat Jahan",r:4.8,l:155,d:"PDF · 25 pages · Fall 2026"},
+{t:"Software Testing & QA: Quick Notes",c:"Software Engg.",by:"Mim Khatun",r:4.5,l:81,d:"PDF · 18 pages · Fall 2026"},
+{t:"Object Oriented Programming Lab Manual",c:"Programming",by:"Tanvir Hasan",r:4.2,l:57,d:"PDF · 35 pages · Summer 2025"},
+{t:"Linear Algebra: Quick Revision",c:"Mathematics",by:"Sadia Akter",r:4.4,l:73,d:"PDF · 14 pages · Spring 2026"}
+];
+var cat="All",term="";
+var $=function(i){return document.getElementById(i)};
+function toast(m){var e=$("toast");e.textContent=m;e.classList.add("show");setTimeout(function(){e.classList.remove("show")},1800)}
+function chips(){$("chips").innerHTML=cats.map(function(c){return '<button class="chip'+(c===cat?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("");
+$("c").innerHTML=cats.slice(1).map(function(c){return '<option>'+c+'</option>'}).join("")}
+function draw(){
+var list=notes.filter(function(n){return(cat==="All"||n.c===cat)&&(n.t+n.c+n.by).toLowerCase().indexOf(term)>-1});
+$("grid").innerHTML=list.length?list.map(function(n){var i=notes.indexOf(n);
+return '<article class="card"><span class="tag">'+n.c+'</span><h3>'+n.t+'</h3><div class="meta">by '+n.by+' · '+n.d+'</div><div class="stars">★ '+n.r+'</div><div class="row"><button class="like'+(n.on?' on':'')+'" data-l="'+i+'" aria-label="Like">'+(n.on?'♥':'♡')+' '+n.l+'</button><button class="btn dl" data-d="'+i+'">Download</button></div></article>'}).join(""):'<div class="empty">No materials found. Try another keyword or upload one yourself!</div>'}
+$("chips").onclick=function(e){if(e.target.dataset.c){cat=e.target.dataset.c;chips();draw()}};
+$("grid").onclick=function(e){var l=e.target.dataset.l,d=e.target.dataset.d;
+if(l!==undefined){var n=notes[l];n.on=!n.on;n.l+=n.on?1:-1;draw()}
+if(d!==undefined){toast("Downloading “"+notes[d].t+"”…")}};
+function s(){term=$("q").value.trim().toLowerCase();draw();document.getElementById("browse").scrollIntoView()}
+$("go").onclick=s;$("q").onkeydown=function(e){if(e.key==="Enter")s()};
+$("openUp").onclick=function(){$("dlg").showModal()};$("cancel").onclick=function(){$("dlg").close()};
+$("upForm").onsubmit=function(){notes.unshift({t:$("t").value,c:$("c").value,by:"You",r:5.0,l:0,d:"Your upload"});$("upForm").reset();cat="All";chips();draw();toast("Your notes have been uploaded")};
+$("theme").onclick=function(){var r=document.documentElement,dark=getComputedStyle(r).colorScheme==="dark";r.setAttribute("data-theme",dark?"light":"dark")};
+chips();draw();
+</script>
+</body>
+</html>
